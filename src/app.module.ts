@@ -1,25 +1,20 @@
 import { Module } from '@nestjs/common';
-import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { PacientesModule } from './pacientes/pacientes.module.js';
 import { MedicosModule } from './medicos/medicos.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { CitasModule } from './citas/citas.module.js';
 
-export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
-    ObserveModule.forRoot({
-      appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
-      appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
-      serviceId: 'clinica-de-salud-nest-js',
-    }),
     PrismaModule,
     PacientesModule,
     MedicosModule,
     AuthModule,
+    CitasModule,
   ],
   controllers: [AppController],
   providers: [AppService],
