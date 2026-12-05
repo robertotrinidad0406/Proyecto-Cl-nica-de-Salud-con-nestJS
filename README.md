@@ -25,6 +25,21 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
+## Configuración local
+
+Copia `.env.example` a `.env` y configura la conexión a PostgreSQL y el secreto JWT antes de iniciar la aplicación. La documentación interactiva de Swagger está disponible en `http://localhost:3000/api/docs`.
+
+## Recorrido de una solicitud a `POST /citas`
+
+1. `JwtAuthGuard` valida que exista un token Bearer vigente y `RolesGuard` comprueba que el usuario tenga el rol `recepcionista`.
+2. `LoggingInterceptor` inicia la medición del tiempo de la solicitud.
+3. El `ValidationPipe` global valida el body contra `CreateCitaDto`.
+4. `CitasController` delega en `CitasService`, que consulta `PacientesService` y devuelve `404` si el paciente no existe; si existe, crea la cita.
+5. Si Prisma genera un error conocido, `PrismaExceptionFilter` lo traduce a una respuesta HTTP (por ejemplo, `P2002` a `409`).
+6. Al terminar el flujo, `LoggingInterceptor` registra en la terminal el método, la ruta y el tiempo total.
+
+Para probarlo en Swagger, inicia sesión en `POST /auth/login`, copia el token en **Authorize** y envía `POST /citas` primero con un `PacientesId` inexistente y luego con uno válido. El primero debe responder `404`, el segundo `201`; el tiempo de ambas solicitudes debe aparecer en la terminal.
+
 ## Project setup
 
 ```bash
